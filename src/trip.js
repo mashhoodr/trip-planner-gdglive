@@ -61,3 +61,12 @@ export function formatPKR(n) {
 export function formatUSD(n) {
   return '$' + n.toFixed(2);
 }
+
+/** Summary figures for the trip-at-a-glance card. */
+export function tripSummary(trip) {
+  return {
+    days: dayCount(trip.start, trip.end),
+    stops: trip.stops.length,
+    budget: total(trip.expenses),
+  };
+}

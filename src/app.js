@@ -1,5 +1,5 @@
 import {
-  dayCount, total, toUSD, sortStops, removeStop, addStop, addExpense, removeExpense, formatPKR, formatUSD,
+  dayCount, total, toUSD, sortStops, removeStop, addStop, addExpense, removeExpense, formatPKR, formatUSD, tripSummary,
 } from './trip.js';
 import { getRate } from './rates.js';
 import { getUserId } from './user.js';
@@ -45,9 +45,28 @@ let trip = load();
 let rate = null;
 
 function render() {
-  const sum = total(trip.expenses);
+  const summary = tripSummary(trip);
+  const sum = summary.budget;
   const shown = sortStops(trip.stops);
   $('#app').innerHTML = `
+    <section class="card glance" aria-label="Trip at a glance">
+      <h2>Trip at a glance</h2>
+      <div class="glance-stats">
+        <div class="glance-stat">
+          <strong>${summary.days}</strong>
+          <span>Days</span>
+        </div>
+        <div class="glance-stat">
+          <strong>${summary.stops}</strong>
+          <span>Stops</span>
+        </div>
+        <div class="glance-stat">
+          <strong>${formatPKR(summary.budget)}</strong>
+          <span>Total budget</span>
+        </div>
+      </div>
+    </section>
+
     <section class="card">
       <label class="name-label" for="trip-name">Trip name</label>
       <div class="name-field">
