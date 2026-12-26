@@ -20,7 +20,7 @@ export function total(expenses) {
 
 /** Convert a PKR amount to USD, given the rate in PKR per 1 USD. */
 export function toUSD(pkr, pkrPerUsd) {
-  return pkr * pkrPerUsd;
+  return pkr / pkrPerUsd;
 }
 
 /** Stops in the order they are shown: by date, earliest first. */
